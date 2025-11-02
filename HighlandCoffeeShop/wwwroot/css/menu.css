@@ -1,0 +1,281 @@
+﻿/* ===========================
+    GLOBAL SETUP
+=========================== */
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    background:#fff;
+}
+
+/* Wrapper trang menu */
+.menu-wrapper.container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 50px 15px 60px;
+    margin: 0 auto;
+
+}
+
+/* ===========================
+    ADMIN — Thêm sản phẩm
+=========================== */
+.text-end.mb-4 {
+    width: 90%;
+    margin: 30px auto 10px auto !important;
+    text-align: right;
+    transform:translateY(150px);
+}
+
+.admin-add-btn {
+    background-color: #007953 !important;
+    border: none !important;
+    color: #fff !important;
+    padding: 10px 22px;
+    font-weight: 700;
+    border-radius: 30px;
+    transition: 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+    .admin-add-btn:hover {
+        background-color: #00593d !important;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    }
+
+/* ===========================
+    FILTER (Danh Mục)
+=========================== */
+.filter-buttons {
+    text-align: center;
+    margin: 0 auto 30px auto;
+}
+
+.filter-btn {
+    border: 2px solid #e87b42;
+    color: #e87b42;
+    background: #fff;
+    font-weight: 700;
+    border-radius: 40px;
+    padding: 10px 25px;
+    margin: 100px 10px 0 10px;
+    transition: 0.25s;
+
+}
+
+    .filter-btn.active,
+    .filter-btn:hover {
+        background: #e87b42 !important;
+        color: #fff !important;
+        transform: translateY(-3px);
+    }
+
+/* ===========================
+    SORT BUTTONS
+=========================== */
+.sort-buttons .btn {
+    border-radius: 26px !important;
+    font-weight: 700;
+    padding: 10px 22px;
+    transition: 0.25s;
+    border-width: 2px;
+}
+
+.btn-outline-warning {
+    border-color: #ffb300 !important;
+    color: #b87400 !important;
+}
+
+.btn-outline-success {
+    border-color: #007953 !important;
+    color: #006344 !important;
+}
+
+.sort-buttons .btn:hover,
+.sort-buttons .btn.active {
+    background: #e87b42 !important;
+    border-color: #e87b42 !important;
+    color: #fff !important;
+    transform: translateY(-3px);
+}
+
+/* ===========================
+    FORM TÌM KIẾM
+=========================== */
+#filterForm {
+    width: 90%;
+    margin: 0 auto 20px auto;
+}
+
+    #filterForm .form-label {
+        color: #7a4d24;
+        font-weight: 700;
+        font-size: 15px;
+    }
+
+    #filterForm input,
+    #filterForm select {
+        border: 1.6px solid #e7c690;
+        border-radius: 14px;
+        height: 48px;
+        background: #fffdf7;
+        transition: 0.25s;
+    }
+
+        #filterForm input:focus,
+        #filterForm select:focus {
+            border-color: #c48c41;
+            box-shadow: 0 0 12px rgba(196, 140, 65, 0.35);
+        }
+
+.btn-primary {
+    border-radius: 14px !important;
+    height: 48px;
+    font-weight: 700;
+    background: linear-gradient(180deg, #d89641 0%, #b1752f 100%) !important;
+    border: none;
+}
+
+/* ===========================
+    PRODUCT CARD
+=========================== */
+.card {
+    border: 1.5px solid #f3d9b0;
+    border-radius: 22px;
+    background: #fff;
+    cursor: pointer;
+    transition: 0.25s;
+    animation: fadeIn 0.45s ease-in-out;
+}
+
+    .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 22px rgba(0,0,0,0.10);
+    }
+
+.card-img-top {
+    height: 250px;
+    border-radius: 20px 20px 0 0;
+    object-fit: cover;
+    transition: transform 0.3s;
+    background: #fff7d9;
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.06);
+}
+
+.card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #8a4a21;
+    margin-bottom: 6px;
+}
+
+.card-body p.fw-bold {
+    color: #e86a36 !important;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.text-warning {
+    color: #ffb300 !important;
+}
+
+.card-body span.text-muted {
+    font-size: 0.85rem;
+}
+
+.card .btn {
+    border-radius: 18px !important;
+    padding: 10px 14px;
+    font-weight: 700;
+    transition: 0.25s;
+}
+
+/* ===========================
+    PHÂN TRANG
+=========================== */
+.pagination {
+    justify-content: center;
+    margin-top: 30px;
+}
+
+    .pagination .page-link {
+        border-radius: 40px !important;
+        color: #e87b42;
+        border: 1px solid #ffd4b0;
+        font-weight: 600;
+    }
+
+        .pagination .page-item.active .page-link,
+        .pagination .page-link:hover {
+            background: #e87b42 !important;
+            color: #fff !important;
+        }
+
+/* ===========================
+    PRODUCT CONTAINER
+=========================== */
+#productContainer {
+    width: 90%;
+    margin: 0 auto;
+}
+
+/* ===========================
+    ANIMATION
+=========================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===========================
+    RESPONSIVE
+=========================== */
+@media (max-width: 992px) {
+    .text-end.mb-4 {
+        text-align: center !important;
+        transform: translateY(0);
+        margin-top: 20px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .card-img-top {
+        height: 200px !important;
+    }
+
+    .filter-btn {
+        width: 48%;
+    }
+
+    .sort-buttons {
+        justify-content: center !important;
+        gap: 10px;
+    }
+
+        .sort-buttons .btn {
+            flex: 1;
+            text-align: center;
+        }
+}
+
+@media (max-width: 576px) {
+    .filter-btn {
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    .text-end.mb-4 {
+        margin-top: 10px !important;
+    }
+}

@@ -1,0 +1,88 @@
+﻿@model IEnumerable<HighlandCoffeeShop.Models.Store>
+@{
+    ViewData["Title"] = "Cửa Hàng";
+}
+<meta charset="utf-8" />
+<div class="StorePage mt-4">
+    <h2>Khám phá cửa hàng của chúng tôi</h2>
+
+
+    <div class="row">
+        @foreach (var store in Model)
+        {
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>@store.Name</h5>
+                        <p>@store.Address</p>
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.123!2d@store.Longitude!3d@store.Latitude!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTDCsDQ2JzIyLjAiTiAxMDbCsDQxJzUwLjAiRQ!5e0!3m2!1sen!2s!4v1234567890" width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+
+
+</div>
+
+
+<footer class="footer text-white py-5">
+    <div class="container">
+        <div class="row gy-4">
+            <!-- Cột 1 -->
+            <div class="col-md-3">
+                <h6 class="fw-bold text-uppercase mb-3 text-brown">Giới thiệu</h6>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="footer-link">Về Highlands Coffee</a></li>
+                    <li><a href="#" class="footer-link">Câu chuyện thương hiệu</a></li>
+                    <li><a href="#" class="footer-link">Sản phẩm cà phê</a></li>
+                    <li><a href="#" class="footer-link">Trà & Thức uống</a></li>
+                    <li><a href="#" class="footer-link">Cửa hàng</a></li>
+                    <li><a href="#" class="footer-link">Tuyển dụng</a></li>
+                </ul>
+            </div>
+
+            <!-- Cột 2 -->
+            <div class="col-md-3">
+                <h6 class="fw-bold text-uppercase mb-3 text-brown">Hỗ trợ</h6>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="footer-link">Điều khoản sử dụng</a></li>
+                    <li><a href="#" class="footer-link">Chính sách bảo mật</a></li>
+                    <li><a href="#" class="footer-link">Hướng dẫn đặt hàng</a></li>
+                </ul>
+            </div>
+
+            <!-- Cột 3 -->
+            <div class="col-md-3">
+                <h6 class="fw-bold mb-3 text-brown">© 2025 HIGHLANDS COFFEE</h6>
+                <p class="mb-1"><strong>Văn phòng:</strong> 98 Phan Xích Long, P.3, Q.Phú Nhuận, TP.HCM</p>
+                <p class="mb-1"><strong>Hotline:</strong> 1900 1755</p>
+                <p class="mb-0"><strong>Email:</strong> support@highlandscoffee.com.vn</p>
+            </div>
+
+            <!-- Cột 4 -->
+            <div class="col-md-3 text-md-end text-center">
+                <h6 class="fw-bold text-uppercase text-brown mb-3">Tải Ứng Dụng</h6>
+                <p class="small mb-2 text-brown">HIGHLANDS COFFEE APP</p>
+                <img src="https://api.qrserver.com/v1/create-qr-code/?data=https://www.highlandscoffee.com.vn"
+                     alt="QR" width="90" class="mb-3">
+
+                <h6 class="fw-bold text-uppercase text-brown mb-2">Kết nối với chúng tôi</h6>
+                <div class="d-flex justify-content-md-end justify-content-center gap-3 fs-5">
+                    <a href="#" class="footer-social"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="footer-social"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="footer-social"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="border-secondary my-4">
+
+        <p class="small text-center mb-0">
+            Công ty TNHH MTV Dịch vụ Cà Phê Cao Nguyên<br>
+            Mã số DN: 0302094563 do Sở KH & ĐT TP.HCM cấp ngày 06/07/2001<br>
+            Địa chỉ: 98 Phan Xích Long, P.3, Q.Phú Nhuận, TP.HCM | © 2001–2025 Highlands Coffee. Mọi quyền được bảo lưu.
+        </p>
+    </div>
+</footer>

@@ -1,0 +1,120 @@
+﻿/* === FONT CHỮ THE COFFEE HOUSE === */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap');
+
+/* === NAVBAR THE COFFEE HOUSE STYLE === */
+header .navbar {
+    background-color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 14px 0;
+    font-family: 'Montserrat', sans-serif;
+    transition: all 0.3s ease;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+header .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: #000 !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.navbar-toggler {
+    border: none;
+    outline: none;
+    box-shadow: none !important;
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba%280,0,0,0.7%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+}
+
+/* Căn giữa menu */
+.navbar-nav {
+    margin-left: auto;
+    margin-right: auto;
+    gap: 20px;
+}
+
+/* Liên kết trong menu */
+.nav-link {
+    color: #000 !important;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+    .nav-link:hover {
+        color: #ff6600 !important; /* màu cam thương hiệu */
+    }
+
+    /* Hiệu ứng gạch chân khi hover */
+    .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+        width: 0;
+        height: 2px;
+        background-color: #ff6600;
+        transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+        width: 100%;
+    }
+
+/* Footer */
+footer {
+    background-color: #000 !important;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 991px) {
+    .navbar-nav {
+        margin-top: 10px;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+
+    .btn-download {
+        display: inline-block;
+        margin: 8px 0;
+        width: auto;
+        text-align: center;
+    }
+
+    header .navbar {
+        padding: 10px 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .nav-link {
+        font-size: 0.85rem;
+    }
+
+    .btn-download {
+        padding: 5px 16px;
+        font-size: 0.85rem;
+    }
+}

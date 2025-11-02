@@ -1,0 +1,1096 @@
+﻿.navbar {
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #000 !important;
+}
+
+.nav-link {
+    color: #000 !important;
+    margin-right: 20px;
+    transition: color 0.2s;
+}
+
+    .nav-link:hover {
+        color: #f58634 !important; /* màu cam đặc trưng */
+    }
+
+.btn-download {
+    background-color: #fde9ac;
+    border: none;
+    border-radius: 50px;
+    padding: 8px 20px;
+    font-weight: 700;
+    color: #000;
+    transition: all 0.3s;
+}
+
+    .btn-download:hover {
+        background-color: #fddf80;
+        transform: scale(1.05);
+    }
+
+.lang-switch {
+    margin-left: 15px;
+    font-weight: 700;
+}
+
+    .lang-switch span {
+        margin: 0 3px;
+        cursor: pointer;
+    }
+
+    .lang-switch .active {
+        color: #f58634;
+    }
+
+
+.scrolling-text-container {
+    width: 100%;
+    overflow: hidden;
+    background-color: #fdfaed; /* màu nền nhẹ như The Coffee House */
+    padding: 10px 0;
+}
+
+.scrolling-text {
+    display: inline-block;
+    white-space: nowrap;
+    animation: scroll-text 25s linear infinite;
+}
+
+    .scrolling-text span {
+        display: inline-block;
+        margin-right: 50px;
+        font-weight: 700;
+        padding: 20px 0;
+        color: #6b4f3b;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 1rem;
+        letter-spacing: 1px;
+    }
+
+@keyframes scroll-text {
+    0% {
+        transform: translateX(100%);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
+/* Responsive chỉnh nhỏ chữ trên mobile */
+@media (max-width: 768px) {
+    .scrolling-text span {
+        font-size: 0.9rem;
+        margin-right: 30px;
+    }
+}
+
+@media (max-width: 992px) {
+    .navbar-collapse {
+        text-align: center;
+    }
+
+    .btn-download {
+        margin: 10px 0;
+    }
+}
+
+.story-section {
+    background-color: #fff;
+    padding: 100px 20px;
+    font-family: "Inter", sans-serif;
+}
+
+.story-title {
+    margin: 0;
+    padding: 0;
+    height: 140px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: 0;
+    transform: translateY(70px);
+    white-space: nowrap;
+    position: relative;
+    transform-origin: center;
+}
+
+    .story-title .char {
+        display: inline-block;
+        position: relative;
+        transform-origin: center bottom;
+        padding: 0 2px;
+        line-height: 1;
+        user-select: none;
+    }
+
+/* Đoạn mô tả */
+.story-desc {
+    max-width: 850px;
+    margin: 0 auto;
+    font-size: 28px;
+    line-height: 1.6;
+    color: #000;
+    font-weight: 500;
+}
+
+/* Nút “TÌM HIỂU” */
+.btn-learn-more {
+    display: inline-block;
+    background-color: #000;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 12px 36px;
+    border-radius: 40px;
+    font-size: 18px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+    .btn-learn-more:hover {
+        background-color: #ff6600;
+        color: #fff;
+    }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .story-title {
+        font-size: 36px;
+        transform: none;
+    }
+
+    .story-desc {
+        font-size: 18px;
+        padding: 0 10px;
+    }
+}
+
+
+.story-container {
+    position: relative;
+    width: 900px;
+    max-width: 95%;
+    margin: 0 auto;
+}
+
+    .story-container .center-img {
+        position: absolute;
+        top: 180%;
+        left: 50%;
+        width: 500px;
+        height: 600px;
+        transform: translate(-50%, -50%);
+        border-radius: 10px;
+        text-align: center;
+        object-fit: cover;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .story-container .small-img {
+        position: relative;
+        border-radius: 10px;
+        object-fit: cover;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        z-index: 2;
+        transition: transform 0.3s ease-out;
+        will-change: transform;
+        width: 160px;
+        height: 160px;
+    }
+
+    .story-container .top-left {
+        top: -150px;
+        left: 10%;
+    }
+
+    .story-container .bottom-left {
+        left: -30%;
+        top: 250px;
+    }
+
+    .story-container .bottom-right {
+        right: -50%;
+        top: 450px;
+    }
+
+    .story-container .bubble {
+        position: absolute;
+        width: 180px;
+        padding: 5px 20px;
+        border-radius: 10px;
+        background-color: rgba(245, 134, 52, 0.2);
+        z-index: 1;
+    }
+
+    .story-container .bubble-left {
+        top: 40%;
+        left: 5%;
+    }
+
+    .story-container .bubble-right {
+        top: 100%;
+        right: 15%;
+    }
+
+    .story-container .bubble-bottom {
+        top: 100%
+    }
+
+@media (max-width: 992px) {
+    .story-container .center-img {
+        width: 400px;
+        height: 480px;
+        top: 160%;
+    }
+
+    .story-container .small-img {
+        width: 130px;
+        height: 130px;
+    }
+
+    .story-container .top-left {
+        top: -120px;
+        left: 5%;
+    }
+
+    .story-container .bottom-left {
+        left: -15%;
+        top: 200px;
+    }
+
+    .story-container .bottom-right {
+        right: -25%;
+        top: 380px;
+    }
+
+    .story-container .bubble {
+        width: 150px;
+        font-size: 0.9rem;
+    }
+
+    .story-title {
+        font-size: 34px;
+    }
+
+    .story-desc {
+        font-size: 20px;
+    }
+
+    .btn-learn-more {
+        font-size: 16px;
+        padding: 10px 28px;
+    }
+}
+
+/* ========================= */
+/* 📱 Responsive cho Mobile  */
+/* ========================= */
+@media (max-width: 768px) {
+    .story-container {
+        width: 100%;
+        text-align: center;
+    }
+
+        .story-container .center-img {
+            width: 300px;
+            height: 380px;
+            top: 190%;
+        }
+
+        .story-container .small-img {
+            width: 100px;
+            height: 100px;
+        }
+
+        .story-container .top-left {
+            top: -80px;
+            left: -10%;
+        }
+
+        .story-container .bottom-left {
+            left: -60%;
+            top: 100px;
+        }
+
+        .story-container .bottom-right {
+            right: -30%;
+            top: 300px;
+        }
+
+        .story-container .bubble {
+            width: 130px;
+            font-size: 0.85rem;
+        }
+
+    .story-title {
+        font-size: 28px;
+        transform: none;
+    }
+
+    .story-desc {
+        font-size: 18px;
+        padding: 0 10px;
+    }
+
+    .btn-learn-more {
+        font-size: 15px;
+        padding: 10px 26px;
+    }
+}
+
+/* ========================= */
+/* 📱 Responsive cho màn rất nhỏ (dưới 480px) */
+/* ========================= */
+@media (max-width: 480px) {
+    .story-container .center-img {
+        width: 240px;
+        height: 300px;
+        top: 130%;
+    }
+
+    .story-container .small-img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .story-container .top-left {
+        top: -60px;
+        left: 20%;
+    }
+
+    .story-container .bottom-left {
+        left: 10%;
+        top: 200px;
+    }
+
+    .story-container .bottom-right {
+        right: 10%;
+        top: 340px;
+    }
+
+    .story-title {
+        font-size: 24px;
+    }
+
+    .story-desc {
+        font-size: 16px;
+    }
+
+    .btn-learn-more {
+        font-size: 14px;
+        padding: 8px 20px;
+    }
+
+    .bubble {
+        display: none; /* có thể ẩn bong bóng nếu quá chật */
+    }
+}
+
+.container-main {
+    transform: translateY(600px);
+    background-color: #fdfaf1;
+    width: 100%;
+    color: #2c2c2c;
+}
+
+.container-main-text h1 {
+    font-size: 3.2rem;
+    font-weight: 700;
+    color: #e46f45;
+    margin-bottom: 150px;
+    letter-spacing: 10px;
+}
+
+.carousel-container {
+    position: relative;
+    overflow: hidden;
+    width: 90%;
+    margin: auto;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.6s ease;
+}
+
+.color-box {
+    background-color: #fdfaf1;
+    border-radius: 50%;
+    width: 300px;
+    height: 300px;
+    flex-shrink: 0;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .color-box:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+
+.box1 {
+    background-image: url('/box1.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.box2 {
+    background-image: url('/box1.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.box3 {
+    background-image: url('/box1.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.box4 {
+    background-image: url('/box1.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.box5 {
+    background-image: url('/box1.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.box6 {
+    background-image: url('/box1.png');
+    background-size: cover;
+    background-position: center;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0,0,0,0.3);
+    border: none;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+    z-index: 10;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    transition: background 0.3s;
+}
+
+    .carousel-btn:hover {
+        background-color: rgba(0,0,0,0.6);
+    }
+
+.prev {
+    left: 10px;
+}
+
+.next {
+    right: 10px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .color-box {
+        flex: 0 0 calc(50% - 10px);
+    }
+    /* 2 hộp */
+}
+
+@media (max-width: 576px) {
+    .color-box {
+        flex: 0 0 100%;
+    }
+    /* 1 hộp */
+}
+
+
+.container-main-text {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.curved-title {
+    width: 100%;
+    font-size: 20px;
+    height: 150px;
+    margin-bottom: 0px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    width: 50px;
+    height: 50px;
+    background: #fffdf6;
+    border-radius: 100px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #2c2c2c;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.container-main .logo img {
+    width: 150px;
+    height: auto;
+}
+
+.container-main .logo {
+    position: absolute;
+    top: 20px;
+    left: 20%;
+}
+.carousel-container{
+    margin-top:-100px;
+}
+#heroCarousel {
+    width: 100%;
+    height: 800px;
+    margin-top: 100px;
+}
+
+    /* Slide item */
+    #heroCarousel .carousel-item {
+        height: 800px;
+    }
+
+    /* Ảnh bên trái */
+    #heroCarousel .slide-1 {
+        background-image: url('/images/hatcaphe.jpg');
+        background-size: cover;
+        height: 100%;
+    }
+
+    #heroCarousel .slide-2 {
+        background-image: url('/images/doiche.jpg');
+        background-size: cover;
+        height: 100%;
+    }
+
+
+    /* Phần chữ bên phải */
+    #heroCarousel .slide-text1 {
+        background-color: #e46f45;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        height: 800px;
+        justify-content: center;
+    }
+
+    #heroCarousel .slide-text2 {
+        background-color: #7d9365;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        height: 800px;
+        justify-content: center;
+    }
+
+
+    #heroCarousel .slide-text h2 {
+        font-size: 3.2rem;
+        font-weight: 700;
+        line-height: 1.4;
+    }
+
+    #heroCarousel .slide-text p {
+        font-size: 1rem;
+        opacity: 0.95;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Nút XEM THÊM */
+    #heroCarousel .btn-light {
+        background-color: #fff;
+        color: #e46f45;
+        border: none;
+        padding: 10px 30px;
+        border-radius: 30px;
+        font-weight: 600;
+        width: 180px;
+        transition: all 0.3s ease;
+    }
+
+        #heroCarousel .btn-light:hover {
+            background-color: #ffe4d4;
+            color: #d45c33;
+            transform: translateY(-2px);
+        }
+
+/* Nút mũi tên điều hướng */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    filter: invert(1); /* Đổi thành màu đen/ trắng tùy nền */
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-size: 60%;
+    transition: 0.3s;
+}
+
+    .carousel-control-prev-icon:hover,
+    .carousel-control-next-icon:hover {
+        background-color: rgba(0, 0, 0, 0.1);
+    }
+
+/* Đặt vị trí mũi tên */
+.carousel-control-prev,
+.carousel-control-next {
+    width: 5%;
+}
+
+/* Chấm tròn ở dưới */
+.carousel-indicators [data-bs-target] {
+    background-color: #fff;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    opacity: 0.5;
+    margin: 0 5px;
+}
+
+.carousel-indicators .active {
+    opacity: 1;
+}
+
+/* Responsive cho mobile */
+@media (max-width: 768px) {
+    #heroCarousel .slide-text {
+        height: auto;
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+    #heroCarousel img {
+        height: 300px;
+    }
+
+    #heroCarousel h2 {
+        font-size: 1.5rem;
+    }
+}
+
+main {
+    position: relative;
+    z-index: 1;
+    background-color: #fff; /* nếu cần */
+}
+
+
+
+/* ===========================
+    FOOTER - HIGHLANDS COFFEE STYLE
+=========================== */
+.footer {
+    background: linear-gradient(180deg, #4b2c16 0%, #3b1f10 100%);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.text-brown {
+    color: #e6b980 !important;
+}
+
+/* Link trong footer */
+.footer-link {
+    color: #f7e9d2;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 500;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+    .footer-link:hover {
+        color: #e87b42;
+        transform: translateX(4px);
+    }
+
+/* Icon mạng xã hội */
+.footer-social {
+    color: #f7e9d2;
+    transition: all 0.3s ease;
+}
+
+    .footer-social:hover {
+        color: #e87b42;
+        transform: translateY(-3px);
+    }
+
+/* Đường gạch */
+.footer hr {
+    border-color: rgba(255,255,255,0.15);
+}
+
+/* Văn bản nhỏ */
+.footer p {
+    color: #f1e9de;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Ảnh QR */
+.footer img {
+    border-radius: 10px;
+    border: 1.5px solid rgba(255,255,255,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .footer img:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+
+/* --- Responsive --- */
+@media (max-width: 992px) {
+    .footer .col-md-3 {
+        text-align: center !important;
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-width: 576px) {
+    .footer {
+        padding: 40px 15px;
+    }
+
+        .footer p {
+            font-size: 0.85rem;
+        }
+}
+
+
+
+
+
+:root {
+    --orange: #f47920;
+    --text-dark: #111;
+    --text-muted: #666;
+    --bg-light: #fff9f5;
+    --shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.content-ig {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    position: relative;
+    z-index: 10;
+    clear: both;
+    margin-top: 750px;
+    padding: 0 40px;
+}
+
+.content-ig-left,
+.content-ig-right {
+    flex: 1;
+    min-width: 320px;
+}
+
+.instagram-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+    .instagram-section h5 {
+        font-size: 14px;
+        color: #000;
+        letter-spacing: 1px;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .instagram-section h2 {
+        color: var(--orange);
+        font-size: 32px;
+        margin: 6px 0 0;
+        font-weight: 700;
+    }
+
+.insta-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+    .insta-header a {
+        color: #000;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        transition: color 0.3s;
+    }
+
+        .insta-header a:hover {
+            color: var(--orange);
+        }
+
+.instagram-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.instagram-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+    .instagram-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .instagram-item:hover img {
+        transform: scale(1.08);
+    }
+
+.content-ig-right {
+    display: flex;
+    flex-direction: column;
+}
+
+.news-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+    .news-header h2 {
+        color: var(--orange);
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .news-header a {
+        color: #000;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+
+        .news-header a:hover {
+            color: var(--orange);
+        }
+
+.news-card {
+    background: var(--bg-light);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+    .news-card img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+    }
+
+.news-content {
+    padding: 18px 22px;
+}
+
+.news-category {
+    color: var(--orange);
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.news-title {
+    color: var(--text-dark);
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.news-date {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: right;
+    margin-top: -12px;
+}
+
+.news-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+    .content-ig {
+        flex-direction: column;
+        gap: 32px;
+        padding: 0 20px;
+    }
+
+    .instagram-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .instagram-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .instagram-section h2,
+    .news-header h2 {
+        font-size: 22px;
+    }
+}
+
+
+
+.carousel-container {
+    position: relative;
+    overflow: hidden;
+    padding: 20px 0;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+}
+
+.product-card {
+    width: 300px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+    padding: 10px;
+}
+
+    .product-card img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: #fff;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    z-index: 10;
+}
+
+    .carousel-btn.prev {
+        left: 0;
+    }
+
+    .carousel-btn.next {
+        right: 0;
+    }
+
+
+
+.carousel-container {
+    position: relative;
+    overflow: hidden;
+    padding: 10px 0;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    cursor: grab;
+    padding: 10px;
+}
+
+.product-card {
+    min-width: 220px;
+    flex-shrink: 0;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    padding: 10px;
+}
+
+    .product-card img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+/* Ẩn thanh cuộn */
+.carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel-track {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: #fff;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    z-index: 10;
+    padding: 5px 10px;
+    border-radius: 50%;
+}
+
+    .carousel-btn.prev {
+        left: 5px;
+    }
+
+    .carousel-btn.next {
+        right: 5px;
+    }

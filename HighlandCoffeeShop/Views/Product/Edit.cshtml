@@ -1,0 +1,61 @@
+﻿@model HighlandCoffeeShop.Models.Product
+@{
+    ViewData["Title"] = "Sửa sản phẩm";
+}
+
+<h2 class="text-center my-4 text-uppercase text-brown">Sửa sản phẩm</h2>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label class="form-label">Tên sản phẩm</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Mô tả</label>
+                <textarea asp-for="Description" class="form-control"></textarea>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Giá Size S</label>
+                <input asp-for="PriceS" class="form-control" type="number" step="0.01" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Giá Size M</label>
+                <input asp-for="PriceM" class="form-control" type="number" step="0.01" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Giá Size L</label>
+                <input asp-for="PriceL" class="form-control" type="number" step="0.01" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Đánh giá (Rating)</label>
+                <input asp-for="Rating" class="form-control" type="number" step="0.1" min="0" max="5" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">URL ảnh</label>
+                <input asp-for="ImageUrl" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Loại sản phẩm</label>
+                <select asp-for="Category" class="form-select">
+                    <option value="Cà Phê" selected="@Model.Category == " Cà Phê"">Cà Phê</option>
+                    <option value="Trà" selected="@Model.Category == " Trà"">Trà</option>
+                    <option value="Freeze" selected="@Model.Category == " Freeze"">Freeze</option>
+                    <option value="Bánh" selected="@Model.Category == " Bánh"">Bánh</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-warning w-100">Cập nhật sản phẩm</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

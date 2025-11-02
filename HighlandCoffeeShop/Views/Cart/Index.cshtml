@@ -1,0 +1,141 @@
+﻿@model List<CartItem>
+
+@{
+    ViewData["Title"] = "Giỏ Hàng";
+}
+<div class="Carts">
+<h1>Giỏ Hàng</h1>
+<a href="@Url.Action("MyOrders", "Checkout")" class="btn btn-outline-secondary">🕓 Xem Lịch Sử Đặt Hàng</a>
+
+@if (Model.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Hình Ảnh</th>
+                <th>Tên Sản Phẩm</th>
+                <th>Giá</th>
+                <th>Số Lượng</th>
+                <th>Tổng</th>
+                <th>Hành Động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><img src="@item.ImageUrl" alt="@item.ProductName" style="width: 50px;" /></td>
+                    <td>@item.ProductName</td>
+                    <td>@item.UnitPrice.ToString("C")</td>
+                    <td>
+                        <form method="post" action="@Url.Action("UpdateQuantity", "Cart")" style="display: inline;">
+                            <input type="hidden" name="productId" value="@item.ProductId" />
+                            <button type="button" onclick="changeQuantity(this, -1)">-</button>
+                            <input type="number" name="quantity" value="@item.Quantity" min="0" style="width: 60px;" />
+                            <button type="button" onclick="changeQuantity(this, 1)">+</button>
+                            <button type="submit" class="btn btn-primary">Cập Nhật</button>
+                        </form>
+                    </td>
+                    <td>@((item.UnitPrice * item.Quantity).ToString("C"))</td>
+                    <td>
+                        <form method="post" action="@Url.Action("RemoveFromCart", "Cart")" style="display: inline;">
+                            <input type="hidden" name="productId" value="@item.ProductId" />
+                            <button type="submit" class="btn btn-danger">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <p><strong>Tổng Cộng: @Model.Sum(i => i.UnitPrice * i.Quantity).ToString("C")</strong></p>
+        <div class="checkout-buttons">
+            <a href="@Url.Action("Index", "Checkout")" class="btn btn-success">Thanh Toán</a>
+            <a href="@Url.Action("Index", "Product")" class="btn btn-primary">Tiếp Tục Mua Sắm</a>
+        </div>
+    <!-- Liên kết mới -->
+}
+else
+{
+    <p>Giỏ hàng trống.</p>
+    <a href="@Url.Action("Index", "Product")" class="btn btn-primary">Thêm Sản Phẩm</a>
+
+    <!-- Liên kết nếu giỏ trống -->
+}
+
+@if (User.IsInRole("Admin"))
+{
+    <a href="@Url.Action("AllOrders", "Checkout")" class="btn btn-warning">Xem Danh Sách Đơn Hàng</a>
+}
+
+</div>
+
+<footer class="footer text-white py-5">
+    <div class="container">
+        <div class="row gy-4">
+            <!-- Cột 1 -->
+            <div class="col-md-3">
+                <h6 class="fw-bold text-uppercase mb-3 text-brown">Giới thiệu</h6>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="footer-link">Về Highlands Coffee</a></li>
+                    <li><a href="#" class="footer-link">Câu chuyện thương hiệu</a></li>
+                    <li><a href="#" class="footer-link">Sản phẩm cà phê</a></li>
+                    <li><a href="#" class="footer-link">Trà & Thức uống</a></li>
+                    <li><a href="#" class="footer-link">Cửa hàng</a></li>
+                    <li><a href="#" class="footer-link">Tuyển dụng</a></li>
+                </ul>
+            </div>
+
+            <!-- Cột 2 -->
+            <div class="col-md-3">
+                <h6 class="fw-bold text-uppercase mb-3 text-brown">Hỗ trợ</h6>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="footer-link">Điều khoản sử dụng</a></li>
+                    <li><a href="#" class="footer-link">Chính sách bảo mật</a></li>
+                    <li><a href="#" class="footer-link">Hướng dẫn đặt hàng</a></li>
+                </ul>
+            </div>
+
+            <!-- Cột 3 -->
+            <div class="col-md-3">
+                <h6 class="fw-bold mb-3 text-brown">© 2025 HIGHLANDS COFFEE</h6>
+                <p class="mb-1"><strong>Văn phòng:</strong> 98 Phan Xích Long, P.3, Q.Phú Nhuận, TP.HCM</p>
+                <p class="mb-1"><strong>Hotline:</strong> 1900 1755</p>
+                <p class="mb-0"><strong>Email:</strong> support@highlandscoffee.com.vn</p>
+            </div>
+
+            <!-- Cột 4 -->
+            <div class="col-md-3 text-md-end text-center">
+                <h6 class="fw-bold text-uppercase text-brown mb-3">Tải Ứng Dụng</h6>
+                <p class="small mb-2 text-brown">HIGHLANDS COFFEE APP</p>
+                <img src="https://api.qrserver.com/v1/create-qr-code/?data=https://www.highlandscoffee.com.vn"
+                     alt="QR" width="90" class="mb-3">
+
+                <h6 class="fw-bold text-uppercase text-brown mb-2">Kết nối với chúng tôi</h6>
+                <div class="d-flex justify-content-md-end justify-content-center gap-3 fs-5">
+                    <a href="#" class="footer-social"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="footer-social"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="footer-social"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="border-secondary my-4">
+
+        <p class="small text-center mb-0">
+            Công ty TNHH MTV Dịch vụ Cà Phê Cao Nguyên<br>
+            Mã số DN: 0302094563 do Sở KH & ĐT TP.HCM cấp ngày 06/07/2001<br>
+            Địa chỉ: 98 Phan Xích Long, P.3, Q.Phú Nhuận, TP.HCM | © 2001–2025 Highlands Coffee. Mọi quyền được bảo lưu.
+        </p>
+    </div>
+</footer>
+
+<script>
+
+    function changeQuantity(button, delta) {
+        var input = button.parentElement.querySelector('input[name="quantity"]');
+        var currentValue = parseInt(input.value) || 0;
+        var newValue = currentValue + delta;
+        if (newValue < 0) newValue = 0;
+        input.value = newValue;
+    }
+</script>

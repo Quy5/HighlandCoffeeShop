@@ -1,0 +1,207 @@
+﻿@model IEnumerable<HighlandCoffeeShop.Models.Product>
+@{
+    ViewData["Title"] = "MENU";
+}
+  
+<div class="position-relative text-center text-white mb-5">
+    <img src="~/images/banner-collection.jpg" alt="Banner Highlands Coffee"
+         class="img-fluid w-100" style="max-height: 400px; object-fit: cover; opacity: 0.85;">
+    <div class="position-absolute top-50 start-50 translate-middle">
+        
+    </div>
+</div>
+
+
+
+<!-- Nếu là Admin thì hiện nút thêm sản phẩm -->
+@if (User.IsInRole("Admin"))
+{
+    <div class="text-end mb-4">
+        <a asp-action="Create" class="btn admin-add-btn">
+            <i class="bi bi-plus-circle"></i> Thêm sản phẩm mới
+        </a>
+    </div>
+}
+
+<!-- Thanh lọc loại sản phẩm -->
+<div class="filter-buttons text-center mb-5">
+     
+    <a href="@Url.Action("Index", "Product")" class="btn filter-btn @(ViewBag.Category == null ? "active" : "")">
+        <i class="fa-solid fa-layer-group me-2"></i>Tất cả
+    </a>
+    <a href="@Url.Action("Index", "Product", new { category = "Cà Phê" })" class="btn filter-btn @(ViewBag.Category == "Cà Phê" ? "active" : "")">
+        <i class="fa-solid fa-mug-hot me-2"></i>Cà Phê
+    </a>
+    <a href="@Url.Action("Index", "Product", new { category = "Trà" })" class="btn filter-btn @(ViewBag.Category == "Trà" ? "active" : "")">
+        <i class="fa-solid fa-leaf me-2"></i>Trà
+    </a>
+    <a href="@Url.Action("Index", "Product", new { category = "Freeze" })" class="btn filter-btn @(ViewBag.Category == "Freeze" ? "active" : "")">
+        <i class="fa-solid fa-ice-cream me-2"></i>Freeze
+    </a>
+    <a href="@Url.Action("Index", "Product", new { category = "Bánh" })" class="btn filter-btn @(ViewBag.Category == "Bánh" ? "active" : "")">
+        <i class="fa-solid fa-cake-candles me-2"></i>Bánh
+    </a>
+</div>
+
+<form id="filterForm" method="get" class="row g-2 align-items-end mb-3">
+    <input type="hidden" name="category" id="categoryHidden" value="@ViewBag.Category" />
+    <div class="col-md-4">
+        <label for="searchName" class="form-label">Tên sản phẩm</label>
+        <input type="text" class="form-control" id="searchName" name="searchName"
+               placeholder="Nhập tên..." value="@ViewBag.SearchName" />
+    </div>
+
+    <div class="col-md-3">
+        <label for="rating" class="form-label">Số sao tối thiểu</label>
+        <select id="rating" name="rating" class="form-select">
+            <option value="">Tất cả</option>
+            @for (int i = 1; i <= 5; i++)
+            {
+                <option value="@i" selected="@(ViewBag.Rating == i ? "selected" : null)">
+                    @i ⭐ trở lên
+                </option>
+            }
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <label for="price" class="form-label">Giá tối đa</label>
+        <input type="number" class="form-control" id="price" name="price"
+               placeholder="VD: 50000" value="@ViewBag.Price" />
+    </div>
+
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Tìm kiếm</button>
+    </div>
+</form>
+
+<!-- 🧭 Hai nút sắp xếp -->
+<div class="d-flex justify-content-end mb-3">
+    <a href="@Url.Action("Index", new { sortOrder = "rating_desc", searchName = ViewBag.SearchName, rating = ViewBag.Rating, price = ViewBag.Price })"
+       class="btn btn-outline-warning me-2 @(ViewBag.SortOrder == "rating_desc" ? "active" : "")">
+        ⭐ Xếp hạng
+    </a>
+
+    <a href="@Url.Action("Index", new { sortOrder = "price_asc", searchName = ViewBag.SearchName, rating = ViewBag.Rating, price = ViewBag.Price })"
+       class="btn btn-outline-success @(ViewBag.SortOrder == "price_asc" ? "active" : "")">
+        💰 Giá
+    </a>
+</div>
+<!-- Danh sách sản phẩm -->
+
+
+<div id="productContainer">
+    @await Html.PartialAsync("_ProductListPartial", Model)
+</div>
+
+
+
+<footer class="footer text-white py-5">
+    <div class="container">
+        <div class="row gy-4">
+            <!-- Cột 1 -->
+            <div class="col-md-3">
+                <h6 class="fw-bold text-uppercase mb-3 text-brown">Giới thiệu</h6>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="footer-link">Về Highlands Coffee</a></li>
+                    <li><a href="#" class="footer-link">Câu chuyện thương hiệu</a></li>
+                    <li><a href="#" class="footer-link">Sản phẩm cà phê</a></li>
+                    <li><a href="#" class="footer-link">Trà & Thức uống</a></li>
+                    <li><a href="#" class="footer-link">Cửa hàng</a></li>
+                    <li><a href="#" class="footer-link">Tuyển dụng</a></li>
+                </ul>
+            </div>
+
+            <!-- Cột 2 -->
+            <div class="col-md-3">
+                <h6 class="fw-bold text-uppercase mb-3 text-brown">Hỗ trợ</h6>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="footer-link">Điều khoản sử dụng</a></li>
+                    <li><a href="#" class="footer-link">Chính sách bảo mật</a></li>
+                    <li><a href="#" class="footer-link">Hướng dẫn đặt hàng</a></li>
+                </ul>
+            </div>
+
+            <!-- Cột 3 -->
+            <div class="col-md-3">
+                <h6 class="fw-bold mb-3 text-brown">© 2025 HIGHLANDS COFFEE</h6>
+                <p class="mb-1"><strong>Văn phòng:</strong> 98 Phan Xích Long, P.3, Q.Phú Nhuận, TP.HCM</p>
+                <p class="mb-1"><strong>Hotline:</strong> 1900 1755</p>
+                <p class="mb-0"><strong>Email:</strong> support@highlandscoffee.com.vn</p>
+            </div>
+
+            <!-- Cột 4 -->
+            <div class="col-md-3 text-md-end text-center">
+                <h6 class="fw-bold text-uppercase text-brown mb-3">Tải Ứng Dụng</h6>
+                <p class="small mb-2 text-brown">HIGHLANDS COFFEE APP</p>
+                <img src="https://api.qrserver.com/v1/create-qr-code/?data=https://www.highlandscoffee.com.vn"
+                     alt="QR" width="90" class="mb-3">
+
+                <h6 class="fw-bold text-uppercase text-brown mb-2">Kết nối với chúng tôi</h6>
+                <div class="d-flex justify-content-md-end justify-content-center gap-3 fs-5">
+                    <a href="#" class="footer-social"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="footer-social"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="footer-social"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="border-secondary my-4">
+
+        <p class="small text-center mb-0">
+            Công ty TNHH MTV Dịch vụ Cà Phê Cao Nguyên<br>
+            Mã số DN: 0302094563 do Sở KH & ĐT TP.HCM cấp ngày 06/07/2001<br>
+            Địa chỉ: 98 Phan Xích Long, P.3, Q.Phú Nhuận, TP.HCM | © 2001–2025 Highlands Coffee. Mọi quyền được bảo lưu.
+        </p>
+    </div>
+</footer>
+@section Scripts {
+    <script>
+        // 🧭 Hàm load sản phẩm bằng AJAX
+        function loadProducts(url, data = {}) {
+            $("#productContainer").fadeTo(200, 0.3);
+
+            $.ajax({
+                url: url,
+                data: data,
+                type: "GET",
+                headers: { "X-Requested-With": "XMLHttpRequest" },
+                success: function (data) {
+                    $("#productContainer").html(data).fadeTo(200, 1);
+                    $("html, body").animate({ scrollTop: $("#productContainer").offset().top - 100 }, 400);
+                }
+            });
+        }
+
+        // 🔹 Khi bấm vào nút lọc loại
+        $("#categoryFilter button").on("click", function () {
+            $("#categoryFilter button").removeClass("active");
+            $(this).addClass("active");
+
+            // Gán giá trị vào input ẩn trong form
+            $("#categoryHidden").val($(this).data("category"));
+
+            // Gửi AJAX để load lại danh sách
+            loadProducts("@Url.Action("Index", "Product")", $("#filterForm").serialize());
+        });
+
+        // 🔹 Khi submit form tìm kiếm
+        $("#filterForm").on("submit", function (e) {
+            e.preventDefault();
+            loadProducts("@Url.Action("Index", "Product")", $(this).serialize());
+        });
+
+        // 🔹 Khi click phân trang
+        $(document).on("click", ".pagination a", function (e) {
+            e.preventDefault();
+            loadProducts($(this).attr("href"));
+        });
+
+        // 🔹 Khi click nút sắp xếp
+        $(document).on("click", ".btn-outline-warning, .btn-outline-success", function (e) {
+            e.preventDefault();
+            const url = $(this).attr("href");
+            loadProducts(url);
+        });
+    </script>
+}

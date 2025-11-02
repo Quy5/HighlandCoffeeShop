@@ -1,0 +1,126 @@
+﻿/* ===========================
+   GENERAL STYLING
+=========================== */
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #fff8f0;
+    color: #333;
+    min-height: 100vh; /* đảm bảo body đầy chiều cao viewport */
+}
+
+/* Container */
+.Details .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 150px 15px;
+    min-height: calc(100vh - 40px); /* đảm bảo không dư khoảng trắng dưới */
+}
+
+/* Product Name */
+.text-brown {
+    color: #6f4e37;
+    font-weight: 700;
+}
+
+/* Product Image */
+.img-fluid {
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .img-fluid:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+/* Rating stars */
+.bi-star-fill, .bi-star {
+    font-size: 1.2rem;
+}
+
+/* Price */
+#price {
+    color: #d2691e;
+    font-size: 1.5rem;
+}
+
+/* Form Elements */
+.form-label {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.form-select, .form-control {
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #ccc;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .form-select:focus, .form-control:focus {
+        outline: none;
+        border-color: #d2691e;
+        box-shadow: 0 0 8px rgba(210,105,30,0.3);
+    }
+
+/* Buttons */
+.btn-danger {
+    background-color: #d2691e;
+    border-color: #d2691e;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+    .btn-danger:hover {
+        background-color: #b35717;
+        transform: translateY(-2px);
+    }
+
+.btn-warning {
+    background-color: #f0ad4e;
+    border-color: #f0ad4e;
+    color: #fff;
+}
+
+    .btn-warning:hover {
+        background-color: #e69b3b;
+    }
+
+/* Layout Cards Shadow */
+.col-md-6 {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    margin-bottom: 0; /* loại bỏ khoảng trắng dư thừa */
+}
+
+/* Responsive layout */
+@media (max-width: 767px) {
+    .col-md-6 {
+        text-align: center;
+        margin-bottom: 15px; /* margin vừa phải trên mobile */
+    }
+
+    .form-select, .form-control, .btn {
+        width: 100% !important;
+    }
+
+    h2.text-uppercase {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 991px) and (min-width: 768px) {
+    .form-select, .form-control {
+        width: 70%;
+    }
+}
+
+/* Optional: smooth number input buttons */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}

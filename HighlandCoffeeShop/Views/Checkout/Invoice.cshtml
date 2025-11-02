@@ -1,0 +1,45 @@
+﻿@model HighlandCoffeeShop.Models.Order
+
+@{
+    ViewData["Title"] = "Hóa Đơn";
+}
+
+<h1>Hóa Đơn Thanh Toán</h1>
+
+<div class="container">
+    <h3>Thông Tin Khách Hàng</h3>
+    <p><strong>Tên:</strong> @Model.CustomerName</p>
+    <p><strong>Email:</strong> @Model.CustomerEmail</p>
+    <p><strong>Số Điện Thoại:</strong> @Model.CustomerPhone</p>
+    <p><strong>Địa Chỉ:</strong> @Model.CustomerAddress</p>
+    <p><strong>Ngày Đặt:</strong> @Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</p>
+    <p><strong>Trạng Thái:</strong> @Model.Status</p>
+
+    <h3>Chi Tiết Sản Phẩm</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Sản Phẩm</th>
+                <th>Số Lượng</th>
+                <th>Giá</th>
+                <th>Tổng</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.OrderItems)
+            {
+                <tr>
+                    <td>@item.Product?.Name</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.Price.ToString("N0") VND</td>
+                    <td>@((item.Quantity * item.Price).ToString("N0")) VND</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h4><strong>Tổng Cộng: @Model.Total.ToString("N0") VND</strong></h4>
+
+    <p>Cảm ơn bạn đã mua hàng! Đơn hàng của bạn đã được xử lý.</p>
+    <a href="@Url.Action("Index", "Home")" class="btn btn-primary">Quay Lại Trang Chủ</a>
+</div>
